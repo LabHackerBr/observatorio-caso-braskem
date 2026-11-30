@@ -121,6 +121,20 @@
             }
             &.even{
                 .ctl-content{
+                    // #86: keep even cards as tall as the original stories so every even
+                    // media stays on their line, below the rachadura — but hold the height
+                    // at the content level and pack its lines to the bottom: short stories
+                    // render [air, title, text, 5rem, photo], so the text block hugs the
+                    // photo like the originals and the leftover air sits above the title,
+                    // never inside the text block. Inert when the text already fills the
+                    // card (original stories); skipped on mobile (fixed-height cards).
+                    // min-height = title 1.75rem + 3-line text 10.5rem + media 15.9375rem
+                    // + card chrome 1.25rem + the escaped margin (5rem: the 3.3rem <=1439
+                    // override on .ctl-description is inert, the 5rem base is !important).
+                    @include mobile-up{
+                        min-height: calc(29.4375rem + 5rem);
+                        align-content: flex-end;
+                    }
 
                     .ctl-media{
                         order: 2 !important;
@@ -140,15 +154,6 @@
                     .ctl-description{
                         order: 1 !important;
                         margin-bottom: 5rem !important;
-                        // #86: even stories with short descriptions render shorter cards than
-                        // the original ones, lifting their media into the rachadura band.
-                        // Keep the description box at least as tall as the original stories'
-                        // (3 text lines) so every even media sits on the same line, below the
-                        // crack. Inert on stories whose text is already taller; skipped on
-                        // mobile, where cards have a fixed height.
-                        @include mobile-up{
-                            min-height: 10.5rem;
-                        }
                         @media (max-width: 1439px) {
                             margin-bottom: 3.3rem;
                         }
