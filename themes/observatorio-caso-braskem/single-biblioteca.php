@@ -12,6 +12,7 @@ $excerpt = !empty( $post->post_excerpt ) ? wp_kses_post( $post->post_excerpt ) :
 
     <main class="post-content container">
         <?php the_content() ?>
+        <?php hacklabr_the_biblioteca_pdf_button();?>
     </main>
 
     <header class="post-header container">
@@ -51,7 +52,8 @@ $excerpt = !empty( $post->post_excerpt ) ? wp_kses_post( $post->post_excerpt ) :
             if ( $label_to_print ) {
                 echo '<span class="post-header__midia-label">' . esc_html($label_to_print) . '</span>';
             }
-            ?>
+
+        ?>
 
         <?php if( $excerpt ) : ?>
             <p class="post-header__excerpt"><?= get_the_excerpt() ?></p>
@@ -82,7 +84,6 @@ $excerpt = !empty( $post->post_excerpt ) ? wp_kses_post( $post->post_excerpt ) :
         <div class="share-links-post-content">
             <?php echo do_shortcode('[addtoany]'); ?>
         </div>
-        <?php hacklabr_the_biblioteca_pdf_button(); ?>
         <hr>
     </header>
 
