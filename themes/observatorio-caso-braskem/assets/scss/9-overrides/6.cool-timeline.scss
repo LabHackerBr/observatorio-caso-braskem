@@ -38,10 +38,6 @@
             background-color: transparent !important;
             height: $margin--large !important;
             top: 50% !important;
-            // #86: the slides deck (.swiper-wrapper, z-index 1 from the plugin's swiper css)
-            // paints over this line, so story images hide the crack while scrolling.
-            // Keep the crack above the deck, but below dots (10) and nav buttons (9).
-            z-index: 2 !important;
             @media (max-width: 1440px) {
                 background-size: contain;
             }
@@ -144,6 +140,15 @@
                     .ctl-description{
                         order: 1 !important;
                         margin-bottom: 5rem !important;
+                        // #86: even stories with short descriptions render shorter cards than
+                        // the original ones, lifting their media into the rachadura band.
+                        // Keep the description box at least as tall as the original stories'
+                        // (3 text lines) so every even media sits on the same line, below the
+                        // crack. Inert on stories whose text is already taller; skipped on
+                        // mobile, where cards have a fixed height.
+                        @include mobile-up{
+                            min-height: 10.5rem;
+                        }
                         @media (max-width: 1439px) {
                             margin-bottom: 3.3rem;
                         }
