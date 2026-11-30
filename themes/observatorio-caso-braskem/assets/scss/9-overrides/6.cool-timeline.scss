@@ -301,12 +301,25 @@
             background-color: transparent !important;
         }
         .ctl-timeline{
+            // Containing block garantido para o ::before absoluto da rachadura,
+            // independente do CSS do plugin
+            position: relative !important;
+            // Clearfix: a altura do container sempre acompanha os stories (floats)
+            &::after{
+                content: '';
+                display: table;
+                clear: both;
+            }
             &::before{
                 content: '' !important;
                 border: none !important;
                 position: absolute !important;
+                // Ancorado nas duas extremidades: altura calculada pelo layout
+                // (top + bottom) em vez de height:100%, instavel em WebKit/iOS
+                // real quando o containing block tem altura auto (floats)
                 top: 0 !important;
-                height: 100% !important;
+                bottom: 0 !important;
+                height: auto !important;
                 width: 86px !important;
                 left: calc(45% - var(--ctw-line-width) / 2) !important;
                 background: url('#{$path--assets}/images/rachadura-time-line.png') !important;
