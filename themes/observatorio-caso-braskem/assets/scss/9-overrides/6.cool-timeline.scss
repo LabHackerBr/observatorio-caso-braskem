@@ -146,8 +146,14 @@
                         // (3 text lines) so every even media sits on the same line, below the
                         // crack. Inert on stories whose text is already taller; skipped on
                         // mobile, where cards have a fixed height.
+                        // #86 (round 3): bottom-anchor the text inside the padded box so short
+                        // texts hug their photo like the original stories (same 5rem gap); the
+                        // leftover air sits between title and text, never between text and photo.
                         @include mobile-up{
                             min-height: 10.5rem;
+                            display: flex !important;
+                            flex-direction: column !important;
+                            justify-content: flex-end !important;
                         }
                         @media (max-width: 1439px) {
                             margin-bottom: 3.3rem;
