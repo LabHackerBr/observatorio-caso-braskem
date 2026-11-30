@@ -854,5 +854,39 @@
             }
 
         }
+
+        .biblioteca-pdf-button{
+            display: flex;
+            width: fit-content;
+            margin: 1rem auto 0;
+            align-items: center;
+            background-color: $color--secondary-dark;
+            color: $color--high-pure;
+            gap: 1rem;
+            font-size: size(20);
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 0;
+            font-weight: $font-weight--bold;
+            padding: size(4) size(40);
+            font-family: "Jost", sans-serif;
+
+            clip-path: polygon(
+                0 0,
+                100% 0,
+                calc(100% - 5px) 100%,
+                5px 100%
+            );
+
+            &::before{
+                content: url('#{$path--assets}/images/btn-download-biblioteca.png');
+                position: relative;
+                top: size(4);
+            }
+
+            @include mobile{
+                margin-bottom: 1rem;
+            }
+        }
     }
 }

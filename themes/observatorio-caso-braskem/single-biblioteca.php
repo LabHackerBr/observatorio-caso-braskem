@@ -82,6 +82,7 @@ $excerpt = !empty( $post->post_excerpt ) ? wp_kses_post( $post->post_excerpt ) :
         <div class="share-links-post-content">
             <?php echo do_shortcode('[addtoany]'); ?>
         </div>
+        <?php hacklabr_the_biblioteca_pdf_button(); ?>
         <hr>
     </header>
 

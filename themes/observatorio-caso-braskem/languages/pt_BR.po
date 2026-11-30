@@ -297,6 +297,10 @@ msgstr "Neste texto:"
 msgid "In this Video:"
 msgstr "Neste vídeo:"
 
+#: library/utils.php
+msgid "Download PDF"
+msgstr "Baixar PDF"
+
 #: single-biblioteca.php:42
 msgid "In this Gallery:"
 msgstr "Nesta galeria:"
