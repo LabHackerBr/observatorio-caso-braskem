@@ -698,3 +698,103 @@ add_action( 'login_enqueue_scripts', function () {
         wp_dequeue_style( 'wp-base-styles' );
     }
 }, 99 );
+
+/**
+ * Captura a URL do documento configurada no bloco do PDF Embeder
+ * (pdfemb/pdf-embedder-viewer) no momento do render, via filtro
+ * "pdfemb_filter_shortcode_attrs" fornecido pelo próprio plugin.
+ *
+ * @param array $atts Atributos validados do bloco/shortcode (inclui 'url').
+ * @return array Atributos inalterados.
+ */
+function hacklabr_capture_pdfembed_url( $atts ) {
+    if ( ! empty( $atts['url'] ) && is_string( $atts['url'] ) ) {
+        hacklabr_biblioteca_pdf_url( $atts['url'] );
+    }
+
+    return $atts;
+}
+add_filter( 'pdfemb_filter_shortcode_attrs', 'hacklabr_capture_pdfembed_url' );
+
+/**
+ * Acessor da URL do documento PDF do post atual (single de biblioteca).
+ *
+ * Prioriza a URL capturada em render pelo filtro do PDF Embeder; quando não
+ * houver captura (ex.: bloco ainda não renderizado ou plugin desativado),
+ * extrai a URL direto do markup do bloco no conteúdo do post, inclusive
+ * quando o bloco está aninhado em groups.
+ *
+ * @param string|null $set Define (e retorna) a URL capturada quando informado.
+ * @return string URL sanitizada do PDF, ou string vazia quando não encontrada.
+ */
+function hacklabr_biblioteca_pdf_url( $set = null ) {
+    static $captured = '';
+
+    if ( is_string( $set ) && '' !== $set ) {
+        $captured = esc_url_raw( $set );
+    }
+
+    if ( '' !== $captured ) {
+        return $captured;
+    }
+
+    $post = get_post();
+
+    if ( ! $post instanceof WP_Post ) {
+        return '';
+    }
+
+    $found = hacklabr_find_pdfembed_block_url( parse_blocks( $post->post_content ) );
+
+    if ( null !== $found ) {
+        $captured = esc_url_raw( $found );
+    }
+
+    return $captured;
+}
+
+/**
+ * Percorre os blocos (inclusive aninhados) e retorna a URL do primeiro
+ * bloco do PDF Embeder que tiver uma URL configurada.
+ *
+ * @param array $blocks Blocos retornados por parse_blocks().
+ * @return string|null URL do documento ou null quando não encontrada.
+ */
+function hacklabr_find_pdfembed_block_url( $blocks ) {
+    foreach ( (array) $blocks as $block ) {
+        if ( isset( $block['blockName'] ) && 'pdfemb/pdf-embedder-viewer' === $block['blockName'] ) {
+            if ( ! empty( $block['attrs']['url'] ) && is_string( $block['attrs']['url'] ) ) {
+                return $block['attrs']['url'];
+            }
+        }
+
+        if ( ! empty( $block['innerBlocks'] ) ) {
+            $found = hacklabr_find_pdfembed_block_url( $block['innerBlocks'] );
+
+            if ( null !== $found ) {
+                return $found;
+            }
+        }
+    }
+
+    return null;
+}
+
+/**
+ * Imprime o botão "Baixar PDF" na single de biblioteca, abaixo do botão de
+ * compartilhar. O clique abre o documento em uma nova aba.
+ * Sem URL capturada, não imprime nada.
+ */
+function hacklabr_the_biblioteca_pdf_button() {
+    $pdf_url = hacklabr_biblioteca_pdf_url();
+
+    if ( empty( $pdf_url ) ) {
+        return;
+    }
+
+    printf(
+        '<a class="biblioteca-pdf-button" href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+        esc_url( $pdf_url ),
+        esc_html__( 'Download PDF', 'hacklabr' )
+    );
+}
