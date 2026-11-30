@@ -38,6 +38,10 @@
             background-color: transparent !important;
             height: $margin--large !important;
             top: 50% !important;
+            // #86: the slides deck (.swiper-wrapper, z-index 1 from the plugin's swiper css)
+            // paints over this line, so story images hide the crack while scrolling.
+            // Keep the crack above the deck, but below dots (10) and nav buttons (9).
+            z-index: 2 !important;
             @media (max-width: 1440px) {
                 background-size: contain;
             }
