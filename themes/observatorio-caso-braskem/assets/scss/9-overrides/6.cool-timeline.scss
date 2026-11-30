@@ -140,15 +140,6 @@
                     .ctl-description{
                         order: 1 !important;
                         margin-bottom: 5rem !important;
-                        // #86: even stories with short descriptions render shorter cards than
-                        // the original ones, lifting their media into the rachadura band.
-                        // Keep the description box at least as tall as the original stories'
-                        // (3 text lines) so every even media sits on the same line, below the
-                        // crack. Inert on stories whose text is already taller; skipped on
-                        // mobile, where cards have a fixed height.
-                        @include mobile-up{
-                            min-height: 10.5rem;
-                        }
                         @media (max-width: 1439px) {
                             margin-bottom: 3.3rem;
                         }
@@ -478,4 +469,17 @@
             }
         }
     }
+}
+
+.home-timeline-section #cool_timeline_1 .ctl-story.even .ctl-content {
+    padding-top: 30px !important;
+}
+
+.home-timeline-section #cool_timeline_1 .ctl-media img.story-img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block;
 }
