@@ -298,14 +298,22 @@
         }
         .ctl-timeline{
             &::before{
-                content: url('#{$path--assets}/images/rachadura-time-line.png') !important;
+                content: '' !important;
                 border: none !important;
-                position: relative;
+                position: absolute !important;
+                top: 0 !important;
+                height: 100% !important;
+                width: 86px !important;
                 left: calc(45% - var(--ctw-line-width) / 2) !important;
-                background-color: transparent !important;
+                background: url('#{$path--assets}/images/rachadura-time-line.png') !important;
+                background-repeat: no-repeat !important;
+                background-size: 100% 100% !important;
                 @media(max-width: 1199px){
                     left: 1rem !important;
-                    content: url('#{$path--assets}/images/rachadura-mobile.png') !important;
+                    width: 64px !important;
+                    background: url('#{$path--assets}/images/rachadura-mobile.png') !important;
+                    background-repeat: no-repeat !important;
+                    background-size: 100% 100% !important;
                 }
             }
         }
