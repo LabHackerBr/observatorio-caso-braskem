@@ -1,0 +1,25 @@
+.single-mapa {
+
+    .share-links {
+        z-index: 10;
+    }
+
+    .share-links-post-content {
+        width: fit-content;
+        margin-bottom: 1rem;
+        margin-left: auto;
+        margin-right: auto;
+
+        @media (min-width: 783px) {
+            display: none;
+        }
+    }
+
+    .content {
+        padding: 0 0 $padding--large;
+
+        @include mobile {
+            padding: 0 0 $padding--medium;
+        }
+    }
+}
