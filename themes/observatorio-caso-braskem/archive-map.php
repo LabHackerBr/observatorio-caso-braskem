@@ -1,7 +1,6 @@
 <?php get_header(); ?>
 
 <div class="archive-title">
-    <h1 class="sr-only"></h1>
     <h1 class="container container--wide">
         <img src="<?php echo get_stylesheet_directory_uri() ?>/assets/images/exclamation-point.png" alt="exclamation-point" class="exclamation-icon">
 
@@ -61,7 +60,7 @@
                     get_template_part('template-parts/post-card', 'cover');
                 endwhile;
             else :
-                echo '<p>' . __('Nenhum post encontrado.', 'escola-de-dados') . '</p>';
+                echo '<p>' . __('Nenhum post encontrado.', 'hacklabr') . '</p>';
             endif;
             ?>
         </main>

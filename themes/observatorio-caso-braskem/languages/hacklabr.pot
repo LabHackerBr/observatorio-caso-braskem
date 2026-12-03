@@ -75,6 +75,15 @@ msgstr ""
 msgid "Maps"
 msgstr ""
 
+#: archive-map.php:63
+#: archive-mapa.php:35
+msgid "Nenhum post encontrado."
+msgstr ""
+
+#: archive-mapa.php:9
+msgid "Mapas"
+msgstr ""
+
 #: archive.php:14
 #: library/utils.php:244
 #: library/utils.php:245
@@ -456,6 +465,22 @@ msgstr ""
 
 #: template-parts/post-card.php:137
 msgid "By"
+msgstr ""
+
+#: template-parts/share-links.php:9
+msgid "Compartilhar no Twitter"
+msgstr ""
+
+#: template-parts/share-links.php:14
+msgid "Compartilhar no Facebook"
+msgstr ""
+
+#: template-parts/share-links.php:20
+msgid "Compartilhar no WhatsApp"
+msgstr ""
+
+#: template-parts/share-links.php:25
+msgid "Compartilhar no Telegram"
 msgstr ""
 
 #: template-parts/site-by-hacklab.php:2
