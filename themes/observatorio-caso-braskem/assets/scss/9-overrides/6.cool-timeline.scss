@@ -38,10 +38,6 @@
             background-color: transparent !important;
             height: $margin--large !important;
             top: 50% !important;
-            // #86: the slides deck (.swiper-wrapper, z-index 1 from the plugin's swiper css)
-            // paints over this line, so story images hide the crack while scrolling.
-            // Keep the crack above the deck, but below dots (10) and nav buttons (9).
-            z-index: 2 !important;
             @media (max-width: 1440px) {
                 background-size: contain;
             }
@@ -472,5 +468,49 @@
                 }
             }
         }
+    }
+}
+
+.home-timeline-section #cool_timeline_1 .ctl-media img.story-img {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9;
+    object-fit: cover !important;
+    object-position: center !important;
+    display: block;
+}
+
+@media (min-width: 768px) {
+    .home-timeline-section #cool_timeline_1 .ctl-story.even .ctl-content {
+        padding-top: 30px !important;
+    }
+}
+
+@media (max-width: 767px) {
+    .home-timeline-section #cool_timeline_1 .ctl-story.odd .ctl-content {
+        padding-bottom: 36px !important;
+    }
+
+    .home-timeline-section #cool_timeline_1 .ctl-story.even .ctl-content {
+        padding-top: 36px !important;
+    }
+
+    .home-timeline-section #cool_timeline_1 .ctl-content .ctl-title {
+        font-size: 1.05rem !important;
+        line-height: 1.3 !important;
+        margin-bottom: 8px !important;
+    }
+
+    .home-timeline-section #cool_timeline_1 .ctl-content .ctl-description,
+    .home-timeline-section #cool_timeline_1 .ctl-content .ctl-description p {
+        font-size: 0.9rem !important;
+        line-height: 1.45 !important;
+        margin-bottom: 0 !important;
+    }
+
+    .home-timeline-section #cool_timeline_1 #ctl-slider-container,
+    .home-timeline-section #cool_timeline_1 .ctl-slider-wrapper {
+        height: auto !important;
+        padding-bottom: 24px !important;
     }
 }
