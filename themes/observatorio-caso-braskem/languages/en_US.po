@@ -21,6 +21,10 @@ msgstr ""
 msgid "Mapas"
 msgstr "Maps"
 
+#: library/seo.php
+msgid "Arquivo Mapas"
+msgstr "Maps Archive"
+
 #: archive-map.php:63 archive-mapa.php:35
 msgid "Nenhum post encontrado."
 msgstr "No results found."

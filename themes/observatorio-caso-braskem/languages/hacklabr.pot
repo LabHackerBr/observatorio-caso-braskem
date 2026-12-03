@@ -84,6 +84,10 @@ msgstr ""
 msgid "Mapas"
 msgstr ""
 
+#: library/seo.php
+msgid "Arquivo Mapas"
+msgstr ""
+
 #: archive.php:14
 #: library/utils.php:244
 #: library/utils.php:245

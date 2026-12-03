@@ -90,6 +90,10 @@ msgstr "No se encontraron resultados."
 msgid "Mapas"
 msgstr "Mapas"
 
+#: library/seo.php
+msgid "Arquivo Mapas"
+msgstr "Archivo de mapas"
+
 #: archive.php:14 library/utils.php:244 library/utils.php:245
 #: library/utils.php:249 library/utils.php:255 library/utils.php:256
 msgid "News"
