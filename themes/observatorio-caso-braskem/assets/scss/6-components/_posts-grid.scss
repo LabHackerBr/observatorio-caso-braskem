@@ -394,8 +394,13 @@
 
 //Archive de storymaps
 
+.post-type-archive-mapa,
 .post-type-archive-map{
     > #app{
+        // #app e' o containing block do ::before do gradiente do hero: sem isso
+        // o pseudo absoluto ancora no topo da pagina e cobre o pre-header
+        // (switcher de idiomas PT-EN-ES) com o gradiente escuro (#87)
+        position: relative;
         background: url('#{$path--assets}/images/home/bg-home.svg');
         background-repeat: no-repeat;
         background-position: 0 230px;
@@ -414,8 +419,10 @@
             background: linear-gradient(0deg,rgba(94, 14, 4, 0) 0%, rgba(94, 14, 4, 1) 35%, rgba(94, 14, 4, 1) 100%);
             z-index: 0;
 
+            // mobile: com o ::before ancorado ao proprio #app (que comeca
+            // abaixo do header), nao ha mais offset a compensar
             @include mobile{
-                top: 4rem;
+                top: 0;
             }
         }
 
@@ -547,6 +554,32 @@
     }
     .posts-grid__content .post-card__content {
         position: absolute;
+    }
+}
+
+// Nova archive de mapa
+.post-type-archive-mapa{
+    .archive-title{
+        padding: 4rem 0 3rem;
+        @include mobile{
+            padding: 2rem 0 2rem;
+        }
+    }
+    .posts-grid__content{
+        max-width: 100%;
+        @include mobile{
+            margin-top: 0rem;
+        }
+    }
+    .post-grid-filters{
+        grid-template-columns: 1fr;
+    }
+    .post-grid-filters .posts-grid__content {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        @include mobile{
+            grid-template-columns: 1fr;
+        }
     }
 }
 

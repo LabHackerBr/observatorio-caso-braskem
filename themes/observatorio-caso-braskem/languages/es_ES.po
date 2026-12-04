@@ -82,6 +82,18 @@ msgstr "No se encontraron resultados."
 msgid "Maps"
 msgstr "Mapas"
 
+#: archive-map.php:63 archive-mapa.php:35
+msgid "Nenhum post encontrado."
+msgstr "No se encontraron resultados."
+
+#: archive-mapa.php:9
+msgid "Mapas"
+msgstr "Mapas"
+
+#: library/seo.php
+msgid "Arquivo Mapas"
+msgstr "Archivo de mapas"
+
 #: archive.php:14 library/utils.php:244 library/utils.php:245
 #: library/utils.php:249 library/utils.php:255 library/utils.php:256
 msgid "News"
@@ -455,6 +467,22 @@ msgstr "Audio"
 #: template-parts/post-card.php:137
 msgid "By"
 msgstr "Por"
+
+#: template-parts/share-links.php:9
+msgid "Compartilhar no Twitter"
+msgstr "Compartir en Twitter"
+
+#: template-parts/share-links.php:14
+msgid "Compartilhar no Facebook"
+msgstr "Compartir en Facebook"
+
+#: template-parts/share-links.php:20
+msgid "Compartilhar no WhatsApp"
+msgstr "Compartir en WhatsApp"
+
+#: template-parts/share-links.php:25
+msgid "Compartilhar no Telegram"
+msgstr "Compartir en Telegram"
 
 #: template-parts/site-by-hacklab.php:2
 msgid "Website by"

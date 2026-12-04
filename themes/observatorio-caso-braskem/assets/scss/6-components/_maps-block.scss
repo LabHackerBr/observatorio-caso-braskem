@@ -16,8 +16,15 @@
                     }
                 }
             }
-            &__title{
+        }
+        &:not(.mapas-grid){
+            .post-card__title{
                 display: none;
+            }
+        }
+        &.mapas-grid{
+            .post-card__title{
+                font-size: $font-size--x-large;
             }
         }
     }

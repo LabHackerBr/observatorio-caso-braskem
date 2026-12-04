@@ -284,6 +284,13 @@ function set_author_posts_per_page( $query ) {
 }
 add_action( 'pre_get_posts', 'set_author_posts_per_page' );
 
+function set_mapa_posts_per_page( $query ) {
+    if ( ! is_admin() && $query->is_main_query() && $query->is_post_type_archive( 'mapa' ) ) {
+        $query->set( 'posts_per_page', 9 );
+    }
+}
+add_action( 'pre_get_posts', 'set_mapa_posts_per_page' );
+
 add_action('pre_get_posts', function($query) {
     if (is_admin() || !$query->is_main_query()) return;
 
