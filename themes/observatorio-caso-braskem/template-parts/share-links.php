@@ -6,23 +6,23 @@
     </span>
 
 
-    <a class="twitter-btn" href="https://twitter.com/intent/tweet?text=<?= urlencode(get_the_title()) ?>&url=<?= get_the_permalink() ?>" target="_blank">
+    <a class="twitter-btn" href="https://twitter.com/intent/tweet?text=<?= urlencode(get_the_title()) ?>&url=<?= get_the_permalink() ?>" target="_blank" aria-label="<?= esc_attr(__('Compartilhar no Twitter', 'hacklabr')) ?>">
     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="17" viewBox="0 0 20 17" fill="none">
         <path d="M15.3034 0H18.2167L11.8519 7.20114L19.3398 17H13.4766L8.88468 11.0569L3.63028 17H0.715071L7.52289 9.29767L0.339844 0H6.3515L10.5024 5.43209L15.3034 0ZM14.2808 15.2738H15.8953L5.4744 1.63558H3.74218L14.2808 15.2738Z" fill="white"/>
     </svg>
     </a>
-    <a href="https://www.facebook.com/sharer/sharer.php?u=<?= get_the_permalink() ?>" target="_blank">
+    <a href="https://www.facebook.com/sharer/sharer.php?u=<?= get_the_permalink() ?>" target="_blank" aria-label="<?= esc_attr(__('Compartilhar no Facebook', 'hacklabr')) ?>">
     <svg xmlns="http://www.w3.org/2000/svg" width="33" height="32" viewBox="0 0 33 32" fill="none">
         <path d="M32.7702 16.3173C32.7702 7.75433 25.4575 0.816406 16.432 0.816406C7.40643 0.816406 0.09375 7.75433 0.09375 16.3173C0.09375 24.0541 6.06841 30.467 13.8791 31.6308V20.7982H9.7287V16.3173H13.8791V12.9021C13.8791 9.01753 16.3167 6.87177 20.0501 6.87177C21.8381 6.87177 23.7078 7.17429 23.7078 7.17429V10.987H21.647C19.6179 10.987 18.9848 12.1821 18.9848 13.4078V16.3173H23.5161L22.7914 20.7982H18.9848V31.6308C26.7956 30.467 32.7702 24.0541 32.7702 16.3173Z" fill="#630F05"/>
     </svg>
     </a>
 
-    <a href="https://api.whatsapp.com/send?text=<?= (get_the_title().' - '.get_the_permalink()) ?>" class="show-for-large" target="_blank">
+    <a href="https://api.whatsapp.com/send?text=<?= (get_the_title().' - '.get_the_permalink()) ?>" class="show-for-large" target="_blank" aria-label="<?= esc_attr(__('Compartilhar no WhatsApp', 'hacklabr')) ?>">
     <svg xmlns="http://www.w3.org/2000/svg" width="32" height="31" viewBox="0 0 32 31" fill="none">
         <path d="M15.8398 0.000569017C7.30518 0.000569017 0.339844 6.97515 0.339844 15.5211C0.339844 18.8674 1.38724 22.0926 3.40023 24.752L2.15153 30.4761L8.03026 28.9045C10.4049 30.2745 13.1038 31.0005 15.8398 31.0005C24.3745 31.0005 31.3398 24.0259 31.3398 15.4799C31.3398 6.93395 24.3745 0.000569017 15.8398 0.000569017ZM23.2879 21.6483L22.5629 22.3743C21.8379 23.1002 20.7921 23.4624 19.7856 23.3018C9.88092 21.7696 8.19041 14.7558 7.95006 11.5699C7.86986 10.603 8.23157 9.67548 8.91565 9.02983L9.80104 8.14326C10.364 7.57952 11.251 7.57952 11.814 8.14326L13.7059 10.0377C14.2689 10.6014 14.2689 11.4896 13.7059 12.0533L12.6192 13.0611C12.377 13.3036 12.2575 13.7068 12.377 14.028C12.7387 15.1571 13.9072 17.6562 17.2883 18.9067C17.65 19.028 18.0526 18.9476 18.2948 18.6642L19.3422 17.6154C19.9052 17.0517 20.7922 17.0517 21.3552 17.6154L23.3273 19.5901C23.851 20.198 23.8509 21.0845 23.2879 21.6483Z" fill="#630F05"/>
     </svg>
     </a>
-    <a href="https://telegram.me/share/url?url=<?= get_the_title().' - '.get_the_permalink() ?>" target="_blank">
+    <a href="https://telegram.me/share/url?url=<?= get_the_title().' - '.get_the_permalink() ?>" target="_blank" aria-label="<?= esc_attr(__('Compartilhar no Telegram', 'hacklabr')) ?>">
     <svg xmlns="http://www.w3.org/2000/svg" width="33" height="32" viewBox="0 0 33 32" fill="none">
         <path d="M16.3382 0.64502C7.31268 0.64502 0 7.58294 0 16.146C0 24.709 7.31268 31.6469 16.3382 31.6469C25.3638 31.6469 32.6765 24.709 32.6765 16.146C32.6765 7.58294 25.3638 0.64502 16.3382 0.64502ZM24.3624 11.2644L21.6811 23.2526C21.4835 24.1027 20.9498 24.309 20.2054 23.9089L16.1208 21.0525L14.151 22.8526C13.9336 23.0589 13.7492 23.2339 13.3275 23.2339L13.6174 19.2899L21.187 12.802C21.5164 12.527 21.1145 12.3707 20.6797 12.6457L11.3248 18.2336L7.29291 17.0398C6.41671 16.7772 6.39695 16.2085 7.47738 15.8084L23.2293 10.0456C23.9605 9.79557 24.5996 10.2143 24.3624 11.2644Z" fill="#630F05"/>
     </svg>
