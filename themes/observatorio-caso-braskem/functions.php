@@ -16,6 +16,7 @@ require __DIR__ . '/library/sanitizers/index.php';
 require __DIR__ . '/library/template-tags/index.php';
 require __DIR__ . '/library/utils.php';
 require __DIR__ . '/library/seo.php';
+require __DIR__ . '/library/i18n-biblio-admin.php';
 require __DIR__ . '/library/blocks/index.php';
 require __DIR__ . '/library/blocks/v2/index.php';
 require __DIR__ . '/library/file-uploads.php';
