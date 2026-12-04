@@ -805,3 +805,41 @@ function hacklabr_the_biblioteca_pdf_button() {
         esc_html__( 'Download PDF', 'hacklabr' )
     );
 }
+
+add_action( 'wp_footer', 'custom_cf7_vanilla_masks', 20 );
+
+function custom_cf7_vanilla_masks(): void {
+    // Opcional: Descomente a linha abaixo e ajuste o slug para carregar apenas na página de contato
+    // if ( ! is_page( 'contato' ) ) { return; }
+    ?>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const applyPhoneMask = (value) => {
+            return value
+                .replace(/\D/g, '')
+                .replace(/^(\d{2})(\d)/g, '($1) $2')
+                .replace(/(\d)(\d{4})$/, '$1-$2')
+                .slice(0, 15);
+        };
+
+        const applyCpfMask = (value) => {
+            return value
+                .replace(/\D/g, '')
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d)/, '$1.$2')
+                .replace(/(\d{3})(\d{1,2})$/, '$1-$2')
+                .slice(0, 14);
+        };
+
+        document.addEventListener('input', (e) => {
+            if (e.target.classList.contains('mask-phone')) {
+                e.target.value = applyPhoneMask(e.target.value);
+            }
+            if (e.target.classList.contains('mask-cpf')) {
+                e.target.value = applyCpfMask(e.target.value);
+            }
+        });
+    });
+    </script>
+    <?php
+}

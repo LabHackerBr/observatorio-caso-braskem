@@ -1,0 +1,10 @@
+# Deviations of round R02 — phone/CPF input masks (no issue, by author's decision)
+<!-- Every divergence between what was planned and what was implemented.
+     An undeclared deviation is the embryo of contradictory documentation. -->
+
+## Deviation 1 — Direct execution without flow register
+- **Planned:** Flow default — triage to a Minimal single issue, implementation in a dedicated worktree (`fix/r02-mascaras-cf7`) branched from develop, acceptance per criterion registered on the platform.
+- **Implemented:** Direct execution by the author's decision — no issue created (duplicate/related search run beforehand: zero candidates), no worktree and no branch; the author's script was reviewed by the specialist (no blocking findings: PHP 8.3 environment, no XSS surface, no name collision, lint clean) and applied verbatim to `themes/observatorio-caso-braskem/library/utils.php` (807 → 845 lines) in the develop working tree; the author validated and instructed the commit. Known minor findings from the review (mangled output when pasting 12+ digits into phone/CPF fields) were left as-is per the author's verbatim-insertion instruction — the one-line fix (capping digits before formatting) stays documented in the session for a future round.
+- **Reason:** "nao tem issue, é só um ajuste trivial simples que eu vi agora" / "sem issue, só preciso do ajuste rapido" / "nao é pra usar nenhum worktree, faça tudo no branch develop para que eu teste" (demand's author, 2026-12-04).
+- **Decision registered at:** the round's commit on `develop` that lands this file (2026-12-04) and `themes/observatorio-caso-braskem/library/utils.php:809-845` (the decision materialized) — the flow's issue register was waived by the author ("sem issue"); the decision trail is the facilitator session of 2026-12-04.
+- **Reference document updated:** this repo has no `docs/reference/` yet — from this round on, `custom_cf7_vanilla_masks` in `library/utils.php` (this commit) is the reference behavior for phone/CPF input masks on Contact Form 7 fields carrying the `mask-phone`/`mask-cpf` classes.
