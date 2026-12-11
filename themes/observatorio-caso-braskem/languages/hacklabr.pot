@@ -139,7 +139,11 @@ msgstr ""
 msgid "Toggle menu visibility closed"
 msgstr ""
 
-#: header-lateral.php:87
+#: header-lateral.php:71 template-kitchen-sink.php:160
+msgid "Show menu"
+msgstr ""
+
+#: header-lateral.php:87 template-parts/footer/social-networks.php:31
 msgid "Follow us on our social media"
 msgstr ""
 
@@ -441,6 +445,10 @@ msgstr ""
 
 #: template-parts/filters-biblioteca.php:308
 msgid "Clear all filters"
+msgstr ""
+
+#: template-parts/archive-term-filter.php:109
+msgid "Apply filters"
 msgstr ""
 
 #: template-parts/post-card.php:64

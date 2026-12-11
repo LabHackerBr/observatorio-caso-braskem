@@ -16,6 +16,8 @@ O formato é baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.0.
 
 - Adiciona alerta para uso da funcionalidade de "Posts mais lidos" quando o plugin AjaxPageViews não está instalado
 
+- Adiciona máscaras de entrada de telefone e CPF nos campos do formulário (Contact Form 7)
+
 ### Changed
 
 ### Fixed

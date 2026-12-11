@@ -132,6 +132,6 @@ if (isset($_GET['order']) && in_array(strtoupper($_GET['order']), ['ASC', 'DESC'
             <input type="hidden" name="orderby" id="hidden_orderby" value="<?php echo esc_attr($current_orderby_get); ?>">
             <input type="hidden" name="order" id="hidden_order_input" value="<?php echo esc_attr($current_order_val); ?>">
         </div>
-        <noscript><button type="submit" class="button">Aplicar Filtros</button></noscript>
+        <noscript><button type="submit" class="button"><?php _e( 'Apply filters', 'hacklabr' ); ?></button></noscript>
     </form>
 </div>

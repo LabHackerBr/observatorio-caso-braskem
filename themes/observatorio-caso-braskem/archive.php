@@ -97,7 +97,7 @@ $excluded_ids = [];
                     get_template_part('template-parts/post-card', 'vertical');
                 endwhile;
             else :
-                echo '<p>' . __('Nenhum post encontrado.', 'escola-de-dados') . '</p>';
+                echo '<p>' . __('Nenhum post encontrado.', 'hacklabr') . '</p>';
             endif;
             ?>
         </main>

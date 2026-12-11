@@ -149,7 +149,15 @@
                 </svg>
                 <?php
                     if ( ! empty($_GET['biblioteca_midia']) ) {
-                        echo esc_html($_GET['biblioteca_midia']);
+                        // Show the translated label for the stored (pt) filter value.
+                        $media_labels = [
+                            'Vídeo'  => __( 'Video', 'hacklabr' ),
+                            'Texto'  => __( 'Text', 'hacklabr' ),
+                            'Imagem' => __( 'Image', 'hacklabr' ),
+                            'Áudio'  => __( 'Audio', 'hacklabr' ),
+                        ];
+                        $raw_media = sanitize_text_field( wp_unslash( $_GET['biblioteca_midia'] ) );
+                        echo esc_html( $media_labels[ $raw_media ] ?? $raw_media );
                     } else {
                         _e('Media type', 'hacklabr');
                     }
@@ -162,20 +170,28 @@
             </summary>
             <ul>
                 <?php
-                $midias = ['Vídeo','Texto','Imagem','Áudio'];
-                foreach ($midias as $midia) :
-                    $args = $_GET;
-                    $args['biblioteca_midia'] = $midia;
-                    unset($args['paged']);
-                    $link = add_query_arg($args, get_post_type_archive_link('biblioteca'));
-                    $selected = (($_GET['biblioteca_midia'] ?? '') === $midia);
-                ?>
-                    <li>
-                        <a href="<?php echo esc_url($link); ?>" class="<?php echo $selected ? 'active' : ''; ?>">
-                            <?php echo esc_html($midia); ?>
-                        </a>
-                    </li>
-                <?php endforeach; ?>
+                    // Filter values are stored in Portuguese (tipo_de_midia meta),
+                    // while the labels are translatable theme strings (#87).
+                    $media_options = [
+                        'Vídeo'  => __( 'Video', 'hacklabr' ),
+                        'Texto'  => __( 'Text', 'hacklabr' ),
+                        'Imagem' => __( 'Image', 'hacklabr' ),
+                        'Áudio'  => __( 'Audio', 'hacklabr' ),
+                    ];
+                    $selected_media = $_GET['biblioteca_midia'] ?? '';
+                    foreach ($media_options as $midia => $label) :
+                        $args = $_GET;
+                        $args['biblioteca_midia'] = $midia;
+                        unset($args['paged']);
+                        $link = add_query_arg($args, get_post_type_archive_link('biblioteca'));
+                        $selected = ($selected_media === $midia);
+                    ?>
+                        <li>
+                            <a href="<?php echo esc_url($link); ?>" class="<?php echo $selected ? 'active' : ''; ?>">
+                                <?php echo esc_html( $label ); ?>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
             </ul>
         </details>
 
