@@ -433,6 +433,10 @@ msgstr "Mídia"
 msgid "Clear all filters"
 msgstr "Limpar filtros"
 
+#: template-parts/archive-term-filter.php:109
+msgid "Apply filters"
+msgstr "Aplicar filtros"
+
 #: template-parts/post-card.php:64
 msgid "Video"
 msgstr "Vídeo"
