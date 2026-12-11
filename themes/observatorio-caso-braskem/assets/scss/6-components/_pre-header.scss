@@ -8,6 +8,7 @@
         align-items: center;
         display: flex;
         justify-content: flex-end;
+        gap: $gap--medium;
         height: 30px;
 
         .social-menu {
@@ -18,7 +19,8 @@
     }
 
     &__language-selector{
-        width: 15%;
+        width: auto;
+        min-width: fit-content;
 
         .wpml-ls{
             font-family: $font-family--primary;
@@ -42,6 +44,11 @@
                 > ul{
                     display: flex;
                     justify-content: flex-end;
+                    gap: $gap--small;
+
+                    > li{
+                        list-style: none;
+                    }
 
                     :last-child{
                         a{

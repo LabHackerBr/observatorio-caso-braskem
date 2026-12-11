@@ -44,3 +44,7 @@ msgstr "Share on WhatsApp"
 #: template-parts/share-links.php:25
 msgid "Compartilhar no Telegram"
 msgstr "Share on Telegram"
+
+#: template-parts/filter-posts.php:21
+msgid "Todos"
+msgstr "All"

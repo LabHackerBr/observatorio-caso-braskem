@@ -3,6 +3,7 @@
 <?php if ( is_active_sidebar( 'footer_widgets' ) ):?>
     <footer class="main-footer">
         <div class="main-footer__widgets container">
+            <?php get_template_part( 'template-parts/footer/social-networks' ); ?>
             <?php dynamic_sidebar('footer_widgets') ?>
         </div>
         <div class="main-footer__legal">
