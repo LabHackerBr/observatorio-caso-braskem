@@ -1,17 +1,72 @@
 .single-mapa {
 
     .share-links {
-        z-index: 10;
+        display: none;
+    }
+
+    .addtoany_content_bottom {
+        display: none;
     }
 
     .share-links-post-content {
         width: fit-content;
-        margin-bottom: 1rem;
-        margin-left: auto;
-        margin-right: auto;
+        margin: 0 auto 1rem;
 
         @media (min-width: 783px) {
             display: none;
+        }
+
+        .addtoany_shortcode {
+            @include mobile {
+                margin: 0 auto 2rem;
+            }
+
+            a {
+                display: flex;
+                gap: 1rem;
+                text-decoration: none;
+                align-items: center;
+                font-size: size(20) !important;
+                text-transform: uppercase;
+
+                &::after {
+                    content: url('#{$path--assets}/images/btn-share.png');
+                    position: relative;
+                    top: size(4);
+                }
+
+                span {
+                    display: none !important;
+                }
+
+                @include mobile {
+                    justify-content: center;
+                    display: flex;
+                    flex-direction: row-reverse;
+                    width: fit-content;
+                    background-color: $color--secondary-dark;
+                    color: $color--high-pure;
+                    gap: 1rem;
+                    font-size: size(20);
+                    text-transform: uppercase;
+                    border-radius: 0;
+                    font-weight: $font-weight--bold;
+                    padding: size(4) size(40);
+
+                    clip-path: polygon(
+                        0 0,
+                        100% 0,
+                        calc(100% - 5px) 100%,
+                        5px 100%
+                    );
+
+                    &::after {
+                        content: url('#{$path--assets}/images/btn-share-white.png');
+                        position: relative;
+                        top: size(4);
+                    }
+                }
+            }
         }
     }
 
@@ -20,6 +75,35 @@
 
         @include mobile {
             padding: 0 0 $padding--medium;
+        }
+
+        iframe {
+            pointer-events: none;
+        }
+    }
+
+    // Skip link visível e acima de tudo quando em foco (teclado/acessibilidade)
+    .sr-only:focus {
+        clip: auto !important;
+        height: auto !important;
+        width: auto !important;
+        margin: 0 !important;
+        overflow: visible !important;
+        position: fixed !important;
+        top: size(8);
+        left: size(8);
+        z-index: 99999;
+        background-color: $color--high-pure;
+        color: $color--low-pure;
+        padding: $padding--small $padding--medium;
+        box-shadow: $box-shadow--default;
+    }
+
+    // VLibras pode sobrepor conteúdo no iPhone; reduzimos a chance de sobreposição
+    .vw-plugin-top-wrapper,
+    [class*="vw-plugin"] {
+        @include mobile {
+            z-index: 100 !important;
         }
     }
 }
