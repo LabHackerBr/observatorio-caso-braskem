@@ -139,6 +139,10 @@ msgstr ""
 msgid "Toggle menu visibility closed"
 msgstr ""
 
+#: header-lateral.php:71 template-kitchen-sink.php:160
+msgid "Show menu"
+msgstr ""
+
 #: header-lateral.php:87
 msgid "Follow us on our social media"
 msgstr ""

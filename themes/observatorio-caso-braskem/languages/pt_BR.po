@@ -129,6 +129,10 @@ msgstr "Termos de uso e Política de Privacidade"
 msgid "Toggle menu visibility closed"
 msgstr "Alternar visibilidade do menu fechado"
 
+#: header-lateral.php:71
+msgid "Show menu"
+msgstr "Exibir menu"
+
 #: header-lateral.php:87
 msgid "Follow us on our social media"
 msgstr "Nos siga em nossas redes sociais"

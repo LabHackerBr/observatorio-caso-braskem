@@ -141,6 +141,10 @@ msgstr "Condiciones de uso y Política de Privacidad"
 msgid "Toggle menu visibility closed"
 msgstr "Activar o desactivar la visibilidad del menú cerrado"
 
+#: header-lateral.php:71
+msgid "Show menu"
+msgstr "Ver menú"
+
 #: header-lateral.php:87
 msgid "Follow us on our social media"
 msgstr "Síguenos en nuestras redes sociales"
