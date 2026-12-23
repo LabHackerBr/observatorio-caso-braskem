@@ -79,6 +79,19 @@
 
         iframe {
             pointer-events: none;
+
+            // The map iframe is sized by an inline style coming from the post
+            // content (height:92vh;min-height:640px), so !important is the only way
+            // to override it from the theme. The selector is limited to iframes
+            // inside .content on the "mapa" single.
+            // The legend column of the map app (#rcol) is absolutely positioned
+            // with 12px offsets and its content is ~745px high, so the iframe
+            // needs at least 745 + 24 = 769px to show every row. Since
+            // pointer-events is disabled above at every viewport, the column
+            // cannot be scrolled by the user and a short iframe hides its bottom
+            // rows for good. 800px leaves ~30px of slack for wrapping and font
+            // differences; on tall viewports 92vh still wins and nothing changes.
+            min-height: 800px !important;
         }
     }
 
