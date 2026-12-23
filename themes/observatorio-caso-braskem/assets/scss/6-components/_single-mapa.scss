@@ -92,6 +92,54 @@
             // rows for good. 800px leaves ~30px of slack for wrapping and font
             // differences; on tall viewports 92vh still wins and nothing changes.
             min-height: 800px !important;
+
+            // On short mobile viewports the 800px map is taller than the band
+            // left below the sticky mobile header (65px tall up to 768px), so
+            // the bottom of the legend still sat below the fold. CSS zoom
+            // shrinks the iframe box in steps while the map app keeps laying
+            // out in an 800px tall viewport, which is what keeps the legend
+            // whole. Each step is the worst case of its range:
+            // zoom <= (viewport height - 65) / 800, rounded down to hundredths
+            // and leaving at least 10px of slack. Below ~505px of height (440px
+            // map + 65px header) the map still needs a small page scroll. Zoom
+            // is supported in Chrome, Safari and Firefox >= 126.
+            @include mobile {
+                @media (max-height: 850px) {
+                    // zoom scales the width too, so the full-bleed inline style
+                    // (width:100vw;max-width:100vw;margin-left:calc(50% - 50vw))
+                    // is swapped for the width of .content, which is the whole
+                    // viewport on mobile.
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    margin-left: 0 !important;
+
+                    zoom: 0.90; // 801-850px
+                }
+
+                @media (max-height: 800px) {
+                    zoom: 0.84; // 751-800px
+                }
+
+                @media (max-height: 750px) {
+                    zoom: 0.78; // 701-750px
+                }
+
+                @media (max-height: 700px) {
+                    zoom: 0.72; // 651-700px
+                }
+
+                @media (max-height: 650px) {
+                    zoom: 0.65; // 601-650px
+                }
+
+                @media (max-height: 600px) {
+                    zoom: 0.59; // 551-600px
+                }
+
+                @media (max-height: 550px) {
+                    zoom: 0.55; // 550px and below (floor)
+                }
+            }
         }
     }
 
