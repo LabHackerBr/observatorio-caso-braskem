@@ -8,6 +8,8 @@
         display: none;
     }
 
+    // Mobile-only share control: plain label + icon, no button chrome (same as the biblioteca single).
+    // It only uses .addtoany_shortcode, so the .share-links / .addtoany_content_bottom rules above never match it.
     .share-links-post-content {
         width: fit-content;
         margin: 0 auto 1rem;
@@ -37,34 +39,6 @@
 
                 span {
                     display: none !important;
-                }
-
-                @include mobile {
-                    justify-content: center;
-                    display: flex;
-                    flex-direction: row-reverse;
-                    width: fit-content;
-                    background-color: $color--secondary-dark;
-                    color: $color--high-pure;
-                    gap: 1rem;
-                    font-size: size(20);
-                    text-transform: uppercase;
-                    border-radius: 0;
-                    font-weight: $font-weight--bold;
-                    padding: size(4) size(40);
-
-                    clip-path: polygon(
-                        0 0,
-                        100% 0,
-                        calc(100% - 5px) 100%,
-                        5px 100%
-                    );
-
-                    &::after {
-                        content: url('#{$path--assets}/images/btn-share-white.png');
-                        position: relative;
-                        top: size(4);
-                    }
                 }
             }
         }
